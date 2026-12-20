@@ -4,7 +4,7 @@
     "author": ["Morigold Moon"],
     "description": "Just a little bit of testing and messing around from Morigold.",
     "prefix": "mvan",
-    "main_file": "jokers.lua",
+    "main_file": "TheHouseAlways.lua",
     "badge_colour": "c7638f",
     "dependencies": [
         "Steamodded (>=1.0.0~BETA-1016c)"

@@ -1,9 +1,9 @@
 --Creates an atlas for cards to use
 SMODS.Atlas {
 	-- Key for code to find it with
-	key = "jokers",
+	key = "TheHouseAlways",
 	-- The name of the file, for the code to pull the atlas from
-	path = "jokers.png",
+	path = "TheHouseAlways.png",
 	-- Width of each sprite in 1x size
 	px = 71,
 	-- Height of each sprite in 1x size
@@ -46,7 +46,7 @@ SMODS.Joker {
 	-- Sets rarity. 1 common, 2 uncommon, 3 rare, 4 legendary.
 	rarity = 1,
 	-- Which atlas key to pull from.
-	atlas = 'ModdedVanilla',
+	atlas = 'TheHouseAlways',
 	-- This card's position on the atlas, starting at {x=0,y=0} for the very top left.
 	pos = { x = 0, y = 0 },
 	-- Cost of card in shop.
