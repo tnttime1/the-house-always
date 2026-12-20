@@ -1,0 +1,13 @@
+{
+    "id": "HOUS",
+    "name": "The House Always",
+    "author": ["Morigold Moon"],
+    "description": "Just a little bit of testing and messing around from Morigold.",
+    "prefix": "mvan",
+    "main_file": "jokers.lua",
+    "badge_colour": "c7638f",
+    "dependencies": [
+        "Steamodded (>=1.0.0~BETA-1016c)"
+    ],
+    "version": "1.0.0"
+}
