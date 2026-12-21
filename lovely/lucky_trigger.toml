@@ -1,0 +1,46 @@
+
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+[[patches]]
+[patches.pattern]
+target = "=[SMODS _ \"src/utils.lua\"]"
+pattern = "local flags = SMODS.trigger_effects(effects, card)"
+position = "after"
+payload = '''
+        -- Morigold Moon: queue Lucky retriggers
+        if card.lucky_trigger then
+            local moons = SMODS.find_card('j_thehousealways_morigold_moon')
+
+            if #moons > 0 then
+                card.lucky_trigger = nil
+
+                SMODS.insert_repetitions(reps, {
+                    repetitions = 1,
+                    morigold_moon = true,
+                    card = card
+                }, card)
+            end
+        end
+'''
+match_indent = true
+times = 1
+
+[[patches]]
+[patches.pattern]
+target = "=[SMODS _ \"src/utils.lua\"]"
+pattern = "SMODS.calculate_effect(eff, eff.card)"
+position = "before"
+payload = '''
+        if eff.morigold_moon then
+            for _, joker in ipairs(SMODS.find_card('j_thehousealways_morigold_moon')) do
+                joker:juice_up(0.6, 0.6)
+            end
+        end
+'''
+match_indent = true
+times = 1
+
+

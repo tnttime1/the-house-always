@@ -64,3 +64,29 @@ SMODS.Joker {
 	end
 }
 
+
+SMODS.Joker {
+	key = 'morigold_moon',
+	loc_txt = {
+		name = 'Morigold Moon',
+		text = {
+			"Retrigger all",
+			"{C:attention}triggered{} lucky cards"
+		}
+	},
+	config = { extra = { repetitions = 1 } },
+	blueprint_compat = true,
+	perishable_compat = true,
+	eternal_compat = true,
+	rarity = 2,
+	atlas = 'TheHouseAlways',
+	pos = { x = 4, y = 0 },
+	cost = 6,
+    calculate = function(self, card, context)
+        if context.main_scoring then
+            return {
+                morigold_moon = true
+            }
+        end
+	end
+}

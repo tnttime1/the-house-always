@@ -3,7 +3,7 @@
     "name": "The House Always",
     "author": ["Morigold Moon"],
     "description": "Just a little bit of testing and messing around from Morigold.",
-    "prefix": "mvan",
+    "prefix": "thehousealways",
     "main_file": "TheHouseAlways.lua",
     "badge_colour": "c7638f",
     "dependencies": [
