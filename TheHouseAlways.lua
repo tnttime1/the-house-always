@@ -90,3 +90,26 @@ SMODS.Joker {
         end
 	end
 }
+
+SMODS.Joker {
+	key = 'pescia',
+	loc_txt = {
+		name = 'Pescia',
+		text = {
+			"NO MORE {C:000000}DESTRUCTION!{}"
+		}
+	},
+	blueprint_compat = false,
+	perishable_compat = true,
+	eternal_compat = true,
+	rarity = 3,
+	atlas = 'TheHouseAlways',
+	pos = { x = 3, y = 0 },
+	soul_pos = { x = 4, y = 1 },
+	cost = 10,
+    calculate = function(self, card, context)
+		if context.check_eternal and context.other_card ~= card then
+            return {no_destroy = true}
+        end
+	end
+}
