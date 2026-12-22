@@ -1,0 +1,42 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 1
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = "function Card:shatter()"
+position = "after"
+payload = '''
+    if TheHouseAlways and TheHouseAlways.broadcast_destruction then
+        TheHouseAlways.broadcast_destruction(self)
+    end
+'''
+match_indent = true
+
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = "function Card:start_dissolve(dissolve_colours, silent, dissolve_time_fac, no_juice)"
+position = "after"
+payload = '''
+    if TheHouseAlways and TheHouseAlways.broadcast_destruction then
+        TheHouseAlways.broadcast_destruction(self)
+    end
+'''
+match_indent = true
+
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = "function Card:can_use_consumeable(any_state, skip_check)"
+position = "after"
+payload = '''
+    if self.area == G.consumeables and next(find_joker('j_thehousealways_pescia')) then
+        return false
+    end
+'''
+match_indent = true

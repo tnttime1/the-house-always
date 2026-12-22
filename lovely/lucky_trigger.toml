@@ -1,4 +1,3 @@
-
 [manifest]
 version = "1.0.0"
 dump_lua = true
@@ -10,7 +9,6 @@ target = "=[SMODS _ \"src/utils.lua\"]"
 pattern = "local flags = SMODS.trigger_effects(effects, card)"
 position = "after"
 payload = '''
-        -- Morigold Moon: queue Lucky retriggers
         if card.lucky_trigger then
             local moons = SMODS.find_card('j_thehousealways_morigold_moon')
 
@@ -28,6 +26,7 @@ payload = '''
 match_indent = true
 times = 1
 
+# the below doesnt work, its meant to juice up the morigold_moon joker
 [[patches]]
 [patches.pattern]
 target = "=[SMODS _ \"src/utils.lua\"]"
@@ -36,11 +35,20 @@ position = "before"
 payload = '''
         if eff.morigold_moon then
             for _, joker in ipairs(SMODS.find_card('j_thehousealways_morigold_moon')) do
-                joker:juice_up(0.6, 0.6)
+                local moon = joker
+
+                G.E_MANAGER:add_event(Event({
+                    trigger = 'after',
+                    delay = 0.1,
+                    func = function()
+                        if moon and not moon.removed then
+                            moon:juice_up(0.6, 0.6)
+                        end
+                        return true
+                    end
+                }))
             end
         end
 '''
 match_indent = true
 times = 1
-
-
