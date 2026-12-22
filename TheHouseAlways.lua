@@ -259,7 +259,7 @@ SMODS.Joker {
 			""
 		}
 	},
-	blueprint_compat = true,
+	blueprint_compat = false,
 	perishable_compat = true,
 	eternal_compat = true,
 	rarity = 1,

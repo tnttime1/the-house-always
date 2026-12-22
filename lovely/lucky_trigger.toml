@@ -9,17 +9,22 @@ target = "=[SMODS _ \"src/utils.lua\"]"
 pattern = "local flags = SMODS.trigger_effects(effects, card)"
 position = "after"
 payload = '''
-        if card.lucky_trigger then
-            local moons = SMODS.find_card('j_thehousealways_morigold_moon')
+        if card.lucky_trigger then local moons = SMODS.find_card('j_thehousealways_morigold_moon')
 
             if #moons > 0 then
                 card.lucky_trigger = nil
 
-                SMODS.insert_repetitions(reps, {
+                local lucky_reps = {}
+
+                SMODS.insert_repetitions(lucky_reps, {
                     repetitions = 1,
                     morigold_moon = true,
                     card = card
                 }, card)
+
+                for i = #lucky_reps, 1, -1 do
+                    table.insert(reps, j + 1, lucky_reps[i])
+                end
             end
         end
 '''
