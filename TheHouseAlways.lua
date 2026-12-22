@@ -105,7 +105,21 @@ local function card_is_still_in_area(card, area)
     return false
 end
 
+
 local function create_replacement(original, original_area, card_type)
+
+    -- Never duplicate consumables that are being used normally.
+    if card_type == 'consumable' then
+        if original._pescia_consumable_used then
+            return
+        end
+    end
+
+    if original._pescia_replacement_created then
+        return
+    end
+
+    original._pescia_replacement_created = true
 
     local replacement = copy_card(original, nil)
 
@@ -115,7 +129,6 @@ local function create_replacement(original, original_area, card_type)
 
         func = function()
 
-            -- Wait for genuine removal.
             if card_is_still_in_area(original, original_area) then
                 return false
             end
@@ -123,7 +136,6 @@ local function create_replacement(original, original_area, card_type)
             if card_type == 'playing' then
 
                 G.playing_card = (G.playing_card or 0) + 1
-
                 replacement.playing_card = G.playing_card
 
                 G.playing_cards = G.playing_cards or {}
@@ -155,6 +167,14 @@ local function create_replacement(original, original_area, card_type)
         end
     }))
 end
+
+local old_use_consumeable = Card.use_consumeable
+
+function Card:use_consumeable(...)
+    self._pescia_consumable_used = true
+    return old_use_consumeable(self, ...)
+end
+
 
 local function pescia_calculate(card, context)
 
