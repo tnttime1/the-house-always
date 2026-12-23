@@ -20,7 +20,7 @@ SMODS.Joker {
 		}
 	},
 	config = { extra = { repetitions = 1 } },
-	blueprint_compat = true,
+	blueprint_compat = false,
 	perishable_compat = true,
 	eternal_compat = true,
 	rarity = 2,
@@ -108,19 +108,6 @@ end
 
 local function create_replacement(original, original_area, card_type)
 
-    -- Never duplicate consumables that are being used normally.
-    if card_type == 'consumable' then
-        if original._pescia_consumable_used then
-            return
-        end
-    end
-
-    if original._pescia_replacement_created then
-        return
-    end
-
-    original._pescia_replacement_created = true
-
     local replacement = copy_card(original, nil)
 
     G.E_MANAGER:add_event(Event({
@@ -136,6 +123,7 @@ local function create_replacement(original, original_area, card_type)
             if card_type == 'playing' then
 
                 G.playing_card = (G.playing_card or 0) + 1
+
                 replacement.playing_card = G.playing_card
 
                 G.playing_cards = G.playing_cards or {}
