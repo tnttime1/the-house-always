@@ -267,21 +267,23 @@ SMODS.Joker {
 			""
 		}
 	},
-	blueprint_compat = false,
+    config = { extra_slots_used = -1 },
+	blueprint_compat = true,
 	perishable_compat = true,
 	eternal_compat = true,
 	rarity = 1,
 	atlas = 'TheHouseAlways',
 	pos = { x = 0, y = 0 },
-	cost = -5,
-    set_ability = function(self, card, initial, delay_sprites)
-        card:set_edition({negative = true}, true)
-    end,
+	cost = 0,
+    -- set_ability = function(self, card, initial, delay_sprites)
+    --     card:set_edition({negative = true}, true)
+    -- end,
     in_pool = function(self, args)
         local ghost = SMODS.find_card('j_invisible')
         local stencil = SMODS.find_card('j_stencil')
-        local eligible = (#ghost > 0) or (#stencil > 0)
-        return eligible
+        local empty = SMODS.find_card('j_thehousealways_empty_card')
+        local eligible = (#ghost > 0) or (#stencil > 0) or (#empty > 0)
+        return eligible,{ allow_duplicates = true }
 
     end,
     calculate = function(self, card, context)
